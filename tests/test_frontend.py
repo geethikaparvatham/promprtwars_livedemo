@@ -45,7 +45,7 @@ class TestFrontendUI(unittest.TestCase):
         self.tmpdir.cleanup()
 
     def test_empty_states_accessibility_and_form_validation(self) -> None:
-        at = AppTest.from_file(os.path.join(PROJECT_DIR, "app.py")).run(timeout=30)
+        at = AppTest.from_file(os.path.join(PROJECT_DIR, "streamlit_app.py")).run(timeout=30)
         self.assertFalse(at.exception)
 
         # Accessibility landmarks present
@@ -62,7 +62,7 @@ class TestFrontendUI(unittest.TestCase):
 
     def test_navigation_and_full_ui_recovery_flow(self) -> None:
         seed_data.seed_sample_data(reset_first=True)
-        at = AppTest.from_file(os.path.join(PROJECT_DIR, "app.py")).run(timeout=30)
+        at = AppTest.from_file(os.path.join(PROJECT_DIR, "streamlit_app.py")).run(timeout=30)
         self.assertFalse(at.exception)
 
         # Navigate across all 10 routes

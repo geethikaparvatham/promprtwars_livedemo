@@ -9,7 +9,12 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any, Iterator
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lost_and_found.db")
+_IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+DB_PATH = (
+    "/tmp/lost_and_found.db"
+    if _IS_VERCEL
+    else os.path.join(os.path.dirname(os.path.abspath(__file__)), "lost_and_found.db")
+)
 
 _TABLE_COLUMNS: dict[str, set[str]] = {
     "items": {

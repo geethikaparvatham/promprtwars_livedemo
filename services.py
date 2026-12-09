@@ -13,7 +13,8 @@ import matching
 import security
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOADS_DIR = os.path.join(BASE_DIR, "uploads")
+_IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+UPLOADS_DIR = "/tmp/uploads" if _IS_VERCEL else os.path.join(BASE_DIR, "uploads")
 
 
 def build_semantic_embedding_text(attrs: dict[str, str]) -> str:
