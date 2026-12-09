@@ -102,6 +102,7 @@ class ReviewPayload(BaseModel):
 
 
 @app.get("/", response_class=HTMLResponse)
+@app.get("/app.py", response_class=HTMLResponse)
 def serve_home() -> HTMLResponse:
     """Serve the SaaS single-page frontend."""
     _ensure_ready()
